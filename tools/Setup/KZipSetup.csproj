@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PayloadFile Condition="'$(PayloadFile)' == ''">payload.zip</PayloadFile>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>setup.manifest</ApplicationManifest>
+    <ApplicationVisualStyles>false</ApplicationVisualStyles>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>KZipSetup</AssemblyName>
+    <RootNamespace>KZipSetup</RootNamespace>
+    <ApplicationIcon>..\..\docs\icons\KZip.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\ArchiveArtwork.cs" Link="ArchiveArtwork.cs" />
+    <Compile Include="..\..\WindowMetrics.cs" Link="WindowMetrics.cs" />
+    <Compile Include="..\..\ScrollBarTheme.cs" Link="ScrollBarTheme.cs" />
+    <Compile Include="..\..\SharedVisuals.cs" Link="SharedVisuals.cs" />
+    <EmbeddedResource Include="$(PayloadFile)">
+      <LogicalName>payload.zip</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\docs\icons\KZip.ico" LogicalName="KZip.Brand.ico" />
+  </ItemGroup>
+</Project>
